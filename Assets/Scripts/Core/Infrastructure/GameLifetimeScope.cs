@@ -1,4 +1,5 @@
-﻿using VContainer;
+﻿using Core.Localization;
+using VContainer;
 using VContainer.Unity;
 
 namespace Core.Infrastructure
@@ -15,7 +16,7 @@ namespace Core.Infrastructure
 
         private void RegisterServices(IContainerBuilder builder)
         {
-
+            builder.Register<ILocalizationService, LocalizationService>(Lifetime.Singleton);
         }
     }
 }
