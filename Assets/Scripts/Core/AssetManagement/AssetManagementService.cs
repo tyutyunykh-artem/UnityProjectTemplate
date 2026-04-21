@@ -53,7 +53,7 @@ namespace Core.AssetManagement
                     Addressables.Release(assetRequest);
                 }
 
-                Debug.LogError($"[{nameof(AssetManagementService)}.{nameof(Load)}] Failed to load asset with key: {key}, exception: \n{ex}");
+                Debug.LogError($"[AssetManagementService.Load] Failed to load asset with key: {key}, exception:\n{ex}");
                 throw;
             }
         }
