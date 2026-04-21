@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ffedc17172604249bfcf8cbf25e9242, type: 3}
+  m_Name: ScreensConfig
+  m_EditorClassIdentifier: 
+  _prefabs:
+  - {fileID: 7756208802401247480, guid: f45142d45a822d44cb1a4ef1593392dc, type: 3}
+  - {fileID: 7756208802401247480, guid: 0cfafc607295fc44ea3034107a53168d, type: 3}

@@ -16,7 +16,7 @@ MonoBehaviour:
   m_TableCollectionNameGuidString: 2212d422f456ea145a69261b02cbf3f6
   m_Entries:
   - m_Id: 8101060608
-    m_Key: btn_ok
+    m_Key: txt_MainScreen
     m_Metadata:
       m_Items: []
   m_Metadata:

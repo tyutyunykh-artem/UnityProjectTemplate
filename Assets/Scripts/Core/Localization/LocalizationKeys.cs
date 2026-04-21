@@ -6,6 +6,6 @@
     public static class LocalizationKeys
     {
         // Common
-        public const string OkButton = "btn_ok";
+        public const string MainScreenText = "txt_MainScreen";
     }
 }

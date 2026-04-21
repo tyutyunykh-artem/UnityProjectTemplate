@@ -48,3 +48,4 @@ MonoBehaviour:
     TypeName: 
   autoRun: 1
   autoInjectGameObjects: []
+  _screensConfig: {fileID: 11400000, guid: 20935f93cb9877248b5a84f8975802bf, type: 2}
