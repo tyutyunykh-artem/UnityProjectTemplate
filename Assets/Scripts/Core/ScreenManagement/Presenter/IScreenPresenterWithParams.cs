@@ -5,6 +5,6 @@
     /// </summary>
     public interface IScreenPresenterWithParams<TParams> : IScreenPresenter
     {
-        TParams Params { get; set; }
+        public TParams Params { get; set; }
     }
 }
