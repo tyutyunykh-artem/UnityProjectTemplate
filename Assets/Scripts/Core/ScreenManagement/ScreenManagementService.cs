@@ -21,18 +21,33 @@ namespace Core.ScreenManagement
         [Inject] private readonly ScreenRoot _screenRoot;
 
         private readonly List<IScreenPresenter> _openScreens = new();
+        private readonly Dictionary<Type, Type> _viewTypeCache = new();
 
         public IScreenPresenter ActiveScreen => _openScreens.Count > 0 ? _openScreens[^1] : null;
         public IReadOnlyList<IScreenPresenter> OpenScreens => _openScreens;
 
         public async UniTask OpenAsync<TPresenter>() where TPresenter : class, IScreenPresenter
         {
+            Type presenterType = typeof(TPresenter);
+            if (_openScreens.Any(p => p.GetType() == presenterType))
+            {
+                Debug.LogWarning($"[ScreenManagementService.OpenAsync] Screen of type {presenterType.Name} is already open");
+                return;
+            }
+
             TPresenter presenter = _objectResolver.Resolve<TPresenter>();
             await ShowPresenter(presenter);
         }
 
         public async UniTask OpenAsync<TPresenter, TParams>(TParams parameters) where TPresenter : class, IScreenPresenterWithParams<TParams>
         {
+            Type presenterType = typeof(TPresenter);
+            if (_openScreens.Any(p => p.GetType() == presenterType))
+            {
+                Debug.LogWarning($"[ScreenManagementService.OpenAsync] Screen of type {presenterType.Name} is already open");
+                return;
+            }
+
             TPresenter presenter = _objectResolver.Resolve<TPresenter>();
             presenter.Params = parameters;
             await ShowPresenter(presenter);
@@ -61,13 +76,6 @@ namespace Core.ScreenManagement
 
         private async UniTask ShowPresenter(IScreenPresenter presenter)
         {
-            Type presenterType = presenter.GetType();
-            if (_openScreens.Any(p => p.GetType() == presenterType))
-            {
-                Debug.LogWarning($"[ScreenManagementService.ShowPresenter] Screen of type {presenterType.Name} is already open");
-                return;
-            }
-
             IScreenView view = CreateView(presenter);
             presenter.SetView(view);
 
@@ -78,7 +86,7 @@ namespace Core.ScreenManagement
             catch (Exception ex)
             {
                 Object.Destroy(view.GameObject);
-                Debug.LogError($"[ScreenManagementService.ShowPresenter] Error in {presenterType.Name}.BeforeShow():\n{ex}");
+                Debug.LogError($"[ScreenManagementService.ShowPresenter] Error in {presenter.GetType().Name}.BeforeShow():\n{ex}");
                 throw;
             }
 
@@ -136,10 +144,14 @@ namespace Core.ScreenManagement
             return null;
         }
 
-        private static Type GetViewType(Type presenterType)
+        private Type GetViewType(Type presenterType)
         {
-            Type current = presenterType;
+            if (_viewTypeCache.TryGetValue(presenterType, out Type cached))
+            {
+                return cached;
+            }
 
+            Type current = presenterType;
             while (current != null && current != typeof(object))
             {
                 if (current.IsGenericType)
@@ -148,7 +160,9 @@ namespace Core.ScreenManagement
 
                     if (definition == typeof(BaseScreenPresenter<>) || definition == typeof(BaseScreenPresenterWithParams<,>))
                     {
-                        return current.GetGenericArguments()[0];
+                        Type viewType = current.GetGenericArguments()[0];
+                        _viewTypeCache[presenterType] = viewType;
+                        return viewType;
                     }
                 }
 
