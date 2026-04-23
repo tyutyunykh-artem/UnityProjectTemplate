@@ -1,21 +1,27 @@
-﻿using Core.SceneManagement;
-using UnityEngine;
-using UnityEngine.SceneManagement;
+﻿using UnityEditor;
+using UnityEditor.SceneManagement;
 
 namespace Editor
 {
     /// <summary>
     /// Гарантирует запуск с BootstrapScene вне зависимости от открытой сцены в редакторе.
     /// </summary>
+    [InitializeOnLoad]
     public static class GameInitializer
     {
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        private static void Init()
+        private const string BootstrapScenePath = "Assets/Scenes/BootstrapScene.unity";
+
+        static GameInitializer()
         {
-            if (SceneManager.GetActiveScene().name != SceneNames.Bootstrap)
+            SceneAsset bootstrap = AssetDatabase.LoadAssetAtPath<SceneAsset>(BootstrapScenePath);
+
+            if (bootstrap == null)
             {
-                SceneManager.LoadScene(SceneNames.Bootstrap);
+                UnityEngine.Debug.LogWarning($"[GameInitializer] Bootstrap scene not found at {BootstrapScenePath}");
+                return;
             }
+
+            EditorSceneManager.playModeStartScene = bootstrap;
         }
     }
 }
