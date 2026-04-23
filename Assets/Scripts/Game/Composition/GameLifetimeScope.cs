@@ -7,7 +7,7 @@ using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
-namespace Core.Infrastructure
+namespace Game.Composition
 {
     /// <summary>
     /// Корневой контейнер для регистрации зависимостей приложения.

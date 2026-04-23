@@ -1,16 +1,15 @@
 ﻿using Core.ScreenManagement;
 using Game.Infrastructure;
-using Game.Screens.MainScreen;
-using Game.Screens.SettingsScreen;
+using Game.Screens.GameScreen;
 using VContainer;
 using VContainer.Unity;
 
-namespace Core.Infrastructure
+namespace Game.Composition
 {
     /// <summary>
-    /// Контейнер для регистрации зависимостей главной сцены.
+    /// Контейнер для регистрации зависимостей игровой сцены.
     /// </summary>
-    public class MainSceneLifetimeScope : LifetimeScope
+    public class GameSceneLifetimeScope : LifetimeScope
     {
         protected override void Configure(IContainerBuilder builder)
         {
@@ -28,13 +27,12 @@ namespace Core.Infrastructure
         {
             builder.RegisterComponentInHierarchy<ScreenRoot>();
 
-            builder.Register<MainScreenPresenter>(Lifetime.Transient);
-            builder.Register<SettingsScreenPresenter>(Lifetime.Transient);
+            builder.Register<GameScreenPresenter>(Lifetime.Transient);
         }
 
         private void RegisterEntryPoints(IContainerBuilder builder)
         {
-            builder.RegisterEntryPoint<MainSceneLoader>();
+            builder.RegisterEntryPoint<GameSceneLoader>();
         }
     }
 }
