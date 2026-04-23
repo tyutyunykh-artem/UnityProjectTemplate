@@ -1,9 +1,8 @@
 ﻿using Core.AssetManagement;
 using Core.Localization;
-using Core.ScreenManagement;
+using Core.SceneManagement;
 using Core.ScreenManagement.Config;
-using Game.Screens.MainScreen;
-using Game.Screens.SettingsScreen;
+using Game.Infrastructure;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
@@ -17,6 +16,12 @@ namespace Core.Infrastructure
     {
         [SerializeField] private ScreensConfig _screensConfig;
 
+        protected override void Awake()
+        {
+            DontDestroyOnLoad(gameObject);
+            base.Awake();
+        }
+
         protected override void Configure(IContainerBuilder builder)
         {
             RegisterServices(builder);
@@ -26,23 +31,19 @@ namespace Core.Infrastructure
 
         private void RegisterServices(IContainerBuilder builder)
         {
-            builder.Register<ILocalizationService, LocalizationService>(Lifetime.Singleton);
             builder.Register<IAssetManagementService, AssetManagementService>(Lifetime.Singleton);
-            builder.Register<IScreenManagementService, ScreenManagementService>(Lifetime.Singleton);
+            builder.Register<ILocalizationService, LocalizationService>(Lifetime.Singleton);
+            builder.Register<ISceneManagementService, SceneManagementService>(Lifetime.Singleton);
         }
 
         private void RegisterScreens(IContainerBuilder builder)
         {
             builder.RegisterInstance(_screensConfig);
-            builder.RegisterComponentInHierarchy<ScreenRoot>();
-
-            builder.Register<MainScreenPresenter>(Lifetime.Transient);
-            builder.Register<SettingsScreenPresenter>(Lifetime.Transient);
         }
 
         private void RegisterEntryPoints(IContainerBuilder builder)
         {
-            builder.RegisterEntryPoint<GameBootstrap>();
+            builder.RegisterEntryPoint<BootstrapSceneLoader>();
         }
     }
 }

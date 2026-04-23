@@ -12,10 +12,12 @@ namespace Game.Screens.MainScreen
     public class MainScreenView : BaseScreenView
     {
         [SerializeField] private Button _settingsButton;
+        [SerializeField] private Button _playButton;
         [SerializeField] private Image _mainScreenIcon;
         [SerializeField] private TMP_Text _mainScreenText;
 
         public Observable<Unit> OnSettingsClick => _settingsButton.OnClickAsObservable();
+        public Observable<Unit> OnPlayClick => _playButton.OnClickAsObservable();
 
         public void SetMainScreenIcon(Sprite icon)
         {

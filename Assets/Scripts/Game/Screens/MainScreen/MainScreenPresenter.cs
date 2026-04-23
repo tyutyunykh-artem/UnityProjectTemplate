@@ -1,5 +1,6 @@
 ﻿using Core.AssetManagement;
 using Core.Localization;
+using Core.SceneManagement;
 using Core.ScreenManagement;
 using Core.ScreenManagement.Presenter;
 using Cysharp.Threading.Tasks;
@@ -17,6 +18,7 @@ namespace Game.Screens.MainScreen
     public class MainScreenPresenter : BaseScreenPresenter<MainScreenView>
     {
         [Inject] private readonly IScreenManagementService _screenManagementService;
+        [Inject] private readonly ISceneManagementService _sceneManagementService;
         [Inject] private readonly IAssetManagementService _assetManagementService;
         [Inject] private readonly ILocalizationService _localizationService;
 
@@ -30,6 +32,10 @@ namespace Game.Screens.MainScreen
                 .Subscribe(_ => OpenSettingsScreen())
                 .AddTo(_disposables);
 
+            View.OnPlayClick
+                .Subscribe(_ => LoadGameScene())
+                .AddTo(_disposables);
+
             _localizationService.OnLocaleChanged
                 .Subscribe(_ => LoadMainScreenText().Forget())
                 .AddTo(_disposables);
@@ -40,6 +46,11 @@ namespace Game.Screens.MainScreen
         private void OpenSettingsScreen()
         {
             _screenManagementService.OpenAsync<SettingsScreenPresenter>().Forget();
+        }
+
+        private void LoadGameScene()
+        {
+            _sceneManagementService.LoadSceneAsync(SceneNames.Game).Forget();
         }
 
         private async UniTask LoadMainScreenIcon()

@@ -4,12 +4,12 @@ using Game.Screens.MainScreen;
 using VContainer;
 using VContainer.Unity;
 
-namespace Core.Infrastructure
+namespace Game.Infrastructure
 {
     /// <summary>
-    /// Точка входа в игру.
+    /// Точка входа главной сцены.
     /// </summary>
-    public class GameBootstrap : IStartable
+    public class MainSceneLoader : IStartable
     {
         [Inject] private readonly IScreenManagementService _screenManagementService;
 
