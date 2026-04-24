@@ -70,7 +70,14 @@ namespace Core.ScreenManagement
 
             for (int i = screensToClose.Count - 1; i >= 0; i--)
             {
-                await HidePresenter(screensToClose[i]);
+                try
+                {
+                    await HidePresenter(screensToClose[i]);
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogError($"[ScreenManagementService.CloseAllAsync] Failed to close {screensToClose[i].GetType().Name}:\n{ex}");
+                }
             }
         }
 
@@ -125,7 +132,8 @@ namespace Core.ScreenManagement
             
             if (!instance.TryGetComponent<IScreenView>(out IScreenView view))
             {
-                throw new InvalidOperationException($"[ScreenManagementService.CreateView] Prefab {prefab.name} does not contain a IScreenView component");
+                Object.Destroy(instance);
+                throw new InvalidOperationException($"[ScreenManagementService.CreateView] Prefab {prefab.name} does not contain an IScreenView component");
             }
 
             return view;

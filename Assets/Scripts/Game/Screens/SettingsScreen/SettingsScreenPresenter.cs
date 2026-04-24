@@ -31,11 +31,6 @@ namespace Game.Screens.SettingsScreen
             _screenManagementService.CloseAsync<SettingsScreenPresenter>().Forget();
         }
 
-        public override UniTask AfterHide()
-        {
-            return UniTask.CompletedTask;
-        }
-
         public override void Dispose()
         {
             _disposables?.Dispose();

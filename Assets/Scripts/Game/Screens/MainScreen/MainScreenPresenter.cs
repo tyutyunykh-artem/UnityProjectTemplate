@@ -72,11 +72,6 @@ namespace Game.Screens.MainScreen
             View.SetMainScreenText(localizedText);
         }
 
-        public override UniTask AfterHide()
-        {
-            return UniTask.CompletedTask;
-        }
-
         public override void Dispose()
         {
             _disposables?.Dispose();

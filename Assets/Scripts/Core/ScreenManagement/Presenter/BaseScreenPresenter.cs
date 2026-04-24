@@ -26,7 +26,11 @@ namespace Core.ScreenManagement.Presenter
         }
 
         public abstract UniTask BeforeShow();
-        public abstract UniTask AfterHide();
+
+        public virtual UniTask AfterHide()
+        {
+            return UniTask.CompletedTask;
+        }
 
         public virtual void Dispose()
         {
