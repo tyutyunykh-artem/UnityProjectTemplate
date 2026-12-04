@@ -14,6 +14,7 @@ Unity 2022.3.62f3 (LTS)
 - Сериализация - **Newtonsoft.Json**  
 - Локализация - **Unity Localization**  
 - Управление ассетами - **Addressables**  
+- Словари в инспекторе - **Serialized Dictionary**  
 
 ## Архитектура
 ### Структура Assembly Definitions
@@ -75,5 +76,14 @@ GameScene
 - **Addressables** - тот же `MainScreenPresenter` подгружает спрайт иконки через `IAssetManagementService.Load<Sprite>("PlaceholderIcon")`.
 - **Реактивные подписки** - все презентеры используют `CompositeDisposable` и `OnClickAsObservable()` для кнопок.
 
+### Отладочная консоль и сборки
+В `BootstrapScene` лежит In-game Debug Console (`Assets/Plugins/IngameDebugConsole`). Консольные команды (читы) есть в редакторе и в сборке с символом `CHEATS`.
+- Сборка - меню **Tools → Build**: `Android (Cheats)` с консолью и командами, `Android (Release)` без них. APK кладётся в папку `Builds` рядом с папкой проекта.
+- Команды - в `Assets/Scripts/Game/DebugTools/DebugCommands.cs`. Новая команда: метод в этом классе и регистрация в `Start()`:
+  ```csharp
+  DebugLogConsole.AddCommand("TestCommand", "Test", Test);
+  ```
+
 ### Запуск
-Шаблон настроен так, что при нажатии **Play** редактор всегда стартует с `BootstrapScene`, независимо от того, какая сцена сейчас открыта. Делает это `Assets/Scripts/Editor/GameInitializer.cs` через `EditorSceneManager.playModeStartScene`.
+- Шаблон настроен так, что при нажатии **Play** редактор всегда стартует с `BootstrapScene`, независимо от того, какая сцена сейчас открыта. Делает это `Assets/Scripts/Editor/GameInitializer.cs` через `EditorSceneManager.playModeStartScene`.
+- При открытии редактора мост **Unity MCP** запускается автоматически. Для подключения в настройках MCP-клиента нужно задать `UNITY_MCP_STATUS_DIR` с абсолютным путём к `.unity-mcp/status` проекта.

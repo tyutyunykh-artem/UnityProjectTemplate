@@ -2,6 +2,7 @@
 using Core.Localization;
 using Core.SceneManagement;
 using Core.ScreenManagement.Config;
+using Game.DebugTools;
 using Game.Infrastructure;
 using UnityEngine;
 using VContainer;
@@ -44,6 +45,10 @@ namespace Game.Composition
         private void RegisterEntryPoints(IContainerBuilder builder)
         {
             builder.RegisterEntryPoint<BootstrapSceneLoader>();
+
+#if UNITY_EDITOR || CHEATS
+            builder.RegisterEntryPoint<DebugCommands>();
+#endif
         }
     }
 }

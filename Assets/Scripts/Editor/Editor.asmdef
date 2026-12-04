@@ -1,7 +1,9 @@
 {
     "name": "Editor",
     "rootNamespace": "Editor",
-    "references": [],
+    "references": [
+        "GUID:98f702da6ca044be59a864a9419c4eab"
+    ],
     "includePlatforms": [
         "Editor"
     ],
